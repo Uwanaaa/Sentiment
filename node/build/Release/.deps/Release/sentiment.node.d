@@ -1,0 +1,1 @@
+cmd_Release/sentiment.node := c++ -bundle -undefined dynamic_lookup -Wl,-search_paths_first -mmacosx-version-min=11.0 -arch x86_64 -L./Release -stdlib=libc++  -o Release/sentiment.node Release/obj.target/sentiment/../c++/sentiment.o Release/nothing.a 

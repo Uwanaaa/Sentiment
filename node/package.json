@@ -1,0 +1,13 @@
+{
+  "name": "sentimenter",
+  "version": "1.0.0",
+  "main": "main.js", 
+  "scripts": {
+    "start": "node main.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "node-addon-api": "^8.5.0",
+    "node-gyp": "^11.5.0"
+  }
+}
