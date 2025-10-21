@@ -55,7 +55,7 @@ INCS_Debug := \
 	-I/Users/emmanueludofia/Library/Caches/node-gyp/22.9.0/deps/uv/include \
 	-I/Users/emmanueludofia/Library/Caches/node-gyp/22.9.0/deps/zlib \
 	-I/Users/emmanueludofia/Library/Caches/node-gyp/22.9.0/deps/v8/include \
-	-I/Users/emmanueludofia/Desktop/works/sentimenter/node/node_modules/node-addon-api
+	-I/Users/emmanueludofia/Desktop/works/sentiment/node/node_modules/node-addon-api
 
 DEFS_Release := \
 	'-DNODE_GYP_MODULE_NAME=sentiment' \
@@ -108,7 +108,7 @@ INCS_Release := \
 	-I/Users/emmanueludofia/Library/Caches/node-gyp/22.9.0/deps/uv/include \
 	-I/Users/emmanueludofia/Library/Caches/node-gyp/22.9.0/deps/zlib \
 	-I/Users/emmanueludofia/Library/Caches/node-gyp/22.9.0/deps/v8/include \
-	-I/Users/emmanueludofia/Desktop/works/sentimenter/node/node_modules/node-addon-api
+	-I/Users/emmanueludofia/Desktop/works/sentiment/node/node_modules/node-addon-api
 
 OBJS := \
 	$(obj).target/$(TARGET)/../c++/sentiment.o

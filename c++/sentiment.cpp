@@ -20,19 +20,21 @@ void LoadLexicon(const std::string& filepath){
 }
 
 
-int SentimentAnalyzer(const std::string& text){
+std::tuple<int, std::string> SentimentAnalyzer(const std::string& text){
     std::istringstream stream(text);
     std::string word;
     int total = 0;
 
     while(stream >> word){
         std::transform(word.begin(), word.end(), word.begin(), ::tolower);
+        word.erase(std::remove_if(word.begin(), word.end(), ::ispunct), word.end());
 
         if(lexicon.count(word)){
             total += lexicon[word];
         }
     }
-    return total;
+    std::string sentiment = (total > 0) ? "Positive" : (total < 0) ? "Negative" : "Neutral";
+    return {total, sentiment};
 }
 
 
@@ -41,15 +43,19 @@ Napi::Value Analyze(const Napi::CallbackInfo& info){
 
     std::string input = info[0].As<Napi::String>();
 
-    int score = SentimentAnalyzer(input);
-    std::string result = (score > 0) ? "Positive" : (score < 0) ? "Negative" : "Neutral";
+    auto [score,sentiment] = SentimentAnalyzer(input);
+    // std::string result = (score > 0) ? "Positive" : (score < 0) ? "Negative" : "Neutral";
 
-    return Napi::String::New(env, result);
+    Napi::Object result = Napi::Object::New(env);
+    result.Set("score", Napi::Number::New(env, score));
+    result.Set("sentiment", Napi::String::New(env, sentiment));
+
+    return result;
 }
 
 
 Napi::Object Init(Napi::Env env, Napi::Object exports){
-    LoadLexicon("data/lexicon.txt");
+    LoadLexicon("../data/lexicon.txt");
     exports.Set("analyze", Napi::Function::New(env, Analyze));
     return exports;
 }

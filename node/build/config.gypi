@@ -449,7 +449,7 @@
     "init_module": "/Users/emmanueludofia/.npm-init.js",
     "userconfig": "/Users/emmanueludofia/.npmrc",
     "globalconfig": "/Users/emmanueludofia/.nvm/versions/node/v22.9.0/etc/npmrc",
-    "local_prefix": "/Users/emmanueludofia/Desktop/works/sentimenter/node",
+    "local_prefix": "/Users/emmanueludofia/Desktop/works/sentiment/node",
     "global_prefix": "/Users/emmanueludofia/.nvm/versions/node/v22.9.0"
   }
 }
