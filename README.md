@@ -1,6 +1,6 @@
-# 🧠 Sentiment — Native Sentiment Analysis Addon for Node.js
+# 🧠 Senti — Pidgin English Native Sentiment Analysis Addon for Node.js
 
-**Sentiment** is a high-performance sentiment analysis module written in C++ and exposed to Node.js via `node-addon-api`. It uses a customizable lexicon to evaluate the sentiment of input text and returns a label: `"Positive"`, `"Negative"`, or `"Neutral"`.
+**Senti** is a high-performance sentiment analysis module written in C++ and exposed to Node.js for Nigerian Pidgin English via `node-addon-api`. It uses a customizable lexicon to evaluate the sentiment of input text and returns a label: `"Positive"`, `"Negative"`, or `"Neutral"`.
 
 ---
 
@@ -9,7 +9,7 @@
 - ⚡ Fast native performance using C++
 - 🔗 Seamless Node.js integration via `node-gyp`
 - 📖 Customizable lexicon file (`lexicon.txt`)
-- 🧪 Simple API: pass a string, get a sentiment label
+- 🧪 Simple API: pass a Pidgin English string, get a sentiment label
 - 🧩 ES6-compatible via `createRequire` or wrapper
 
 ---
@@ -19,7 +19,7 @@
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Uwanaaa/Sentiment.git
+git clone https://github.com/Uwanaaa/Senti.git
 cd sentiment
 ```
 
@@ -41,10 +41,9 @@ node-gyp build
 
 ## Lexicon Format
 The sentiment lexicon is stored in data/lexicon.txt. Each line contains a word followed by its sentiment score:
-happy 3  
-sad -3  
-meh 0
-You can customize this file to suit your domain or language.
+craze -3
+wahala -3
+gbese -3
 
 ---
 
@@ -54,7 +53,7 @@ You can customize this file to suit your domain or language.
 
 ```bash
 const addon = require('./build/Release/sentiment');
-console.log(addon.analyze("I love this project!")); // "Positive"
+console.log(addon.analyze("Sharp.")); // "Positive"
 ```
 
 ## ES Modules
@@ -64,7 +63,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 
 const addon = require('./build/Release/sentiment');
-console.log(addon.analyze("This is awful.")); // "Negative"
+console.log(addon.analyze("Gbese.")); // "Negative"
 ```
 
 ---
